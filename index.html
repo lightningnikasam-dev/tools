@@ -44,6 +44,14 @@
         font-size: 1.05rem;
         color: #555;
       }
+      .section-heading {
+        margin: 26px 0 12px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+      }
+      .section-heading:first-of-type { margin-top: 0; }
+      #fav-heading { color: #9a6b00; }
       .grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -51,16 +59,12 @@
       }
       .card {
         display: flex;
-        align-items: center;
-        gap: 16px;
+        align-items: stretch;
         min-height: 118px;
-        padding: 22px 20px;
         background: #fff;
         border: 2px solid #d9d9d9;
         border-radius: 16px;
-        color: inherit;
-        text-decoration: none;
-        -webkit-tap-highlight-color: rgba(214, 0, 15, 0.08);
+        overflow: hidden;
         transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
       }
       .card:hover {
@@ -68,11 +72,30 @@
         background: #fff7f7;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       }
-      .card:focus-visible {
-        outline: 3px solid #d6000f;
-        outline-offset: 3px;
+      .card.is-fav {
+        border-color: #e3b505;
+        background: #fffdf2;
       }
-      .card:active { background: #ffecec; }
+      .card.is-fav:hover {
+        border-color: #c79a00;
+        background: #fff9dd;
+      }
+      .card-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 8px 22px 20px;
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: rgba(214, 0, 15, 0.08);
+      }
+      .card-main:focus-visible {
+        outline: 3px solid #d6000f;
+        outline-offset: -3px;
+      }
+      .card-main:active { background: #ffecec; }
       .icon {
         flex: 0 0 auto;
         width: 64px;
@@ -84,6 +107,7 @@
         background: #f3f3f3;
         border-radius: 14px;
       }
+      .card.is-fav .icon { background: #fdf0c0; }
       .text { flex: 1 1 auto; min-width: 0; }
       .name {
         display: block;
@@ -104,6 +128,71 @@
         font-weight: 700;
         color: #d6000f;
       }
+      .controls {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: 40px 40px;
+        grid-template-rows: 40px 40px;
+        align-content: center;
+        gap: 6px;
+        padding: 10px 10px 10px 2px;
+      }
+      .controls button {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 2px solid #d9d9d9;
+        border-radius: 10px;
+        background: #fff;
+        color: #d6000f;
+        font-size: 0.95rem;
+        line-height: 1;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(214, 0, 15, 0.08);
+      }
+      .controls button:hover:not(:disabled) {
+        border-color: #d6000f;
+        background: #fff7f7;
+      }
+      .controls button:active:not(:disabled) { background: #ffecec; }
+      .controls button:focus-visible {
+        outline: 3px solid #d6000f;
+        outline-offset: 2px;
+      }
+      .controls button:disabled {
+        color: #c9c9c9;
+        border-color: #ececec;
+        background: #fafafa;
+        cursor: default;
+      }
+      .controls .fav {
+        font-size: 1.25rem;
+        color: #b8b8b8;
+      }
+      .controls .fav:hover:not(:disabled) {
+        border-color: #e3b505;
+        background: #fff9dd;
+        color: #c79a00;
+      }
+      .controls .fav[aria-pressed="true"] {
+        border-color: #e3b505;
+        background: #fdf0c0;
+        color: #c79a00;
+      }
+      .controls .hide {
+        font-size: 1.15rem;
+        color: #888;
+      }
+      .empty-msg {
+        margin: 0;
+        padding: 36px 20px;
+        border: 2px dashed #d9d9d9;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+      }
       footer {
         margin-top: 28px;
         text-align: center;
@@ -111,13 +200,66 @@
         line-height: 1.6;
         color: #777;
       }
+      footer p { margin: 0 0 10px; }
+      .restore-area {
+        margin: 0 0 18px;
+        padding: 16px;
+        border: 2px solid #ececec;
+        border-radius: 16px;
+        background: #fafafa;
+      }
+      .restore-title {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #555;
+      }
+      .restore-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .restore-buttons button,
+      .reset {
+        padding: 8px 18px;
+        border: 2px solid #d9d9d9;
+        border-radius: 999px;
+        background: #fff;
+        color: #555;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(214, 0, 15, 0.08);
+      }
+      .restore-buttons button:hover,
+      .reset:hover {
+        border-color: #d6000f;
+        color: #d6000f;
+        background: #fff7f7;
+      }
+      .restore-buttons button:active,
+      .reset:active { background: #ffecec; }
+      .restore-buttons button:focus-visible,
+      .reset:focus-visible {
+        outline: 3px solid #d6000f;
+        outline-offset: 2px;
+      }
       @media (max-width: 640px) {
         main { padding: 28px 16px 24px; }
         header { margin-bottom: 22px; }
         .grid { grid-template-columns: 1fr; gap: 14px; }
-        .card { min-height: 104px; padding: 18px 16px; gap: 14px; }
-        .icon { width: 56px; height: 56px; font-size: 1.75rem; }
-        .name { font-size: 1.25rem; }
+        .card { min-height: 104px; }
+        .card-main { padding: 18px 4px 18px 16px; gap: 12px; }
+        .icon { width: 52px; height: 52px; font-size: 1.6rem; }
+        .name { font-size: 1.2rem; }
+        .controls {
+          grid-template-columns: 38px 38px;
+          grid-template-rows: 38px 38px;
+          padding-right: 8px;
+        }
+        .controls button { width: 38px; height: 38px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .card { transition: none; }
@@ -132,47 +274,335 @@
         <p class="subtitle">使うツールを選んでください</p>
       </header>
 
-      <nav class="grid" aria-label="ツール一覧">
-        <a class="card" href="https://lightningnikasam-dev.github.io/menko/">
-          <span class="icon" aria-hidden="true">🏷️</span>
-          <span class="text">
-            <span class="name">メンコ</span>
-            <span class="desc">差立メンコ作成（優先／非優先・土浦）</span>
-          </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
+      <section id="fav-section" aria-label="お気に入り" hidden>
+        <h2 class="section-heading" id="fav-heading">★ お気に入り</h2>
+        <div class="grid" id="fav-grid"></div>
+      </section>
 
-        <a class="card" href="https://lightningnikasam-dev.github.io/deirihyo/">
-          <span class="icon" aria-hidden="true">📮</span>
-          <span class="text">
-            <span class="name">書留郵便物出入票</span>
-            <span class="desc">入・出・残の記録と月報</span>
-          </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
+      <section id="normal-section" aria-label="ツール">
+        <h2 class="section-heading" id="normal-heading" hidden>ツール</h2>
+        <nav class="grid" id="tools" aria-label="ツール一覧">
+          <div class="card" data-id="menko">
+            <a class="card-main" href="https://lightningnikasam-dev.github.io/menko/">
+              <span class="icon" aria-hidden="true">🏷️</span>
+              <span class="text">
+                <span class="name">メンコ</span>
+                <span class="desc">差立メンコ作成（優先／非優先・土浦）</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="メンコをお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="メンコを上へ">▲</button>
+              <button type="button" class="hide" aria-label="メンコを非表示にする">×</button>
+              <button type="button" class="down" aria-label="メンコを下へ">▼</button>
+            </div>
+          </div>
 
-        <a class="card" href="https://lightningnikasam-dev.github.io/kaku2-atena/">
-          <span class="icon" aria-hidden="true">✉️</span>
-          <span class="text">
-            <span class="name">角2封筒 宛名印刷</span>
-            <span class="desc">通信事務郵便の封筒に縦書き宛名</span>
-          </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
+          <div class="card" data-id="deirihyo">
+            <a class="card-main" href="https://lightningnikasam-dev.github.io/deirihyo/">
+              <span class="icon" aria-hidden="true">📮</span>
+              <span class="text">
+                <span class="name">書留郵便物出入票</span>
+                <span class="desc">入・出・残の記録と月報</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="書留郵便物出入票をお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="書留郵便物出入票を上へ">▲</button>
+              <button type="button" class="hide" aria-label="書留郵便物出入票を非表示にする">×</button>
+              <button type="button" class="down" aria-label="書留郵便物出入票を下へ">▼</button>
+            </div>
+          </div>
 
-        <a class="card" href="./170cm-cho-tanzaku.pdf">
-          <span class="icon" aria-hidden="true">📏</span>
-          <span class="text">
-            <span class="name">170cm超 短冊</span>
-            <span class="desc">A4に12枚（2列×6段）、切って使うPDF</span>
-          </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-      </nav>
+          <div class="card" data-id="kaku2-atena">
+            <a class="card-main" href="https://lightningnikasam-dev.github.io/kaku2-atena/">
+              <span class="icon" aria-hidden="true">✉️</span>
+              <span class="text">
+                <span class="name">角2封筒 宛名印刷</span>
+                <span class="desc">通信事務郵便の封筒に縦書き宛名</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="角2封筒 宛名印刷をお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="角2封筒 宛名印刷を上へ">▲</button>
+              <button type="button" class="hide" aria-label="角2封筒 宛名印刷を非表示にする">×</button>
+              <button type="button" class="down" aria-label="角2封筒 宛名印刷を下へ">▼</button>
+            </div>
+          </div>
+
+          <div class="card" data-id="tanzaku">
+            <a class="card-main" href="./170cm-cho-tanzaku.pdf">
+              <span class="icon" aria-hidden="true">📏</span>
+              <span class="text">
+                <span class="name">170cm超 短冊</span>
+                <span class="desc">A4に12枚（2列×6段）、切って使うPDF</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="170cm超 短冊をお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="170cm超 短冊を上へ">▲</button>
+              <button type="button" class="hide" aria-label="170cm超 短冊を非表示にする">×</button>
+              <button type="button" class="down" aria-label="170cm超 短冊を下へ">▼</button>
+            </div>
+          </div>
+        </nav>
+        <p class="empty-msg" id="empty-msg" hidden>
+          表示中のツールがありません。<br />
+          下の「非表示にしたツールを戻す」から戻せます。
+        </p>
+      </section>
 
       <footer>
-        出入票と宛名印刷の入力内容は、そのPCのブラウザの中だけに保存されます。
+        <div class="restore-area" id="restore-area" hidden>
+          <p class="restore-title">非表示にしたツールを戻す</p>
+          <div class="restore-buttons" id="restore-buttons"></div>
+        </div>
+        <p>★お気に入り・▲▼並び替え・×非表示（このPCに保存）</p>
+        <p>
+          <button type="button" class="reset" id="reset-all">全部元に戻す（並び順・お気に入り・非表示）</button>
+        </p>
+        <p>出入票と宛名印刷の入力内容は、そのPCのブラウザの中だけに保存されます。</p>
       </footer>
     </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "yubinkyoku-tools-state-v2";
+        var OLD_ORDER_KEY = "yubinkyoku-tools-order-v1";
+        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku"];
+        var favSection = document.getElementById("fav-section");
+        var favGrid = document.getElementById("fav-grid");
+        var normalHeading = document.getElementById("normal-heading");
+        var grid = document.getElementById("tools");
+        var emptyMsg = document.getElementById("empty-msg");
+        var restoreArea = document.getElementById("restore-area");
+        var restoreButtons = document.getElementById("restore-buttons");
+        var cards = {};
+        var names = {};
+        Array.prototype.forEach.call(grid.querySelectorAll(".card"), function (card) {
+          var id = card.getAttribute("data-id");
+          cards[id] = card;
+          names[id] = card.querySelector(".name").textContent;
+        });
+
+        function isValidOrder(order) {
+          if (!order || order.length !== DEFAULT_ORDER.length) return false;
+          var seen = {};
+          for (var i = 0; i < order.length; i++) {
+            if (!cards[order[i]] || seen[order[i]]) return false;
+            seen[order[i]] = true;
+          }
+          return true;
+        }
+
+        function sanitizeIds(list) {
+          var result = [];
+          if (!list || typeof list.length !== "number") return result;
+          for (var i = 0; i < list.length; i++) {
+            if (cards[list[i]] && result.indexOf(list[i]) === -1) {
+              result.push(list[i]);
+            }
+          }
+          return result;
+        }
+
+        function defaultState() {
+          return { order: DEFAULT_ORDER.slice(), favorites: [], hidden: [] };
+        }
+
+        function loadState() {
+          try {
+            var saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+            if (saved && isValidOrder(saved.order)) {
+              return {
+                order: saved.order.slice(),
+                favorites: sanitizeIds(saved.favorites),
+                hidden: sanitizeIds(saved.hidden)
+              };
+            }
+            /* 旧版（並び順だけ保存）からの引き継ぎ */
+            var oldOrder = JSON.parse(window.localStorage.getItem(OLD_ORDER_KEY));
+            if (isValidOrder(oldOrder)) {
+              var state = defaultState();
+              state.order = oldOrder.slice();
+              return state;
+            }
+          } catch (e) {
+            /* 保存が読めない環境では初期の状態で表示する */
+          }
+          return defaultState();
+        }
+
+        var state = loadState();
+
+        function saveState() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            /* 保存できない環境では、その場の変更だけ反映する */
+          }
+        }
+
+        function isFavorite(id) {
+          return state.favorites.indexOf(id) !== -1;
+        }
+
+        function isHidden(id) {
+          return state.hidden.indexOf(id) !== -1;
+        }
+
+        /* 表示中カードを、お気に入り／通常の2グループに分ける（並び順は共通の order に従う） */
+        function visibleGroups() {
+          var favs = [];
+          var normals = [];
+          state.order.forEach(function (id) {
+            if (isHidden(id)) return;
+            if (isFavorite(id)) {
+              favs.push(id);
+            } else {
+              normals.push(id);
+            }
+          });
+          return { favs: favs, normals: normals };
+        }
+
+        function renderGroup(ids, container) {
+          ids.forEach(function (id, index) {
+            var card = cards[id];
+            container.appendChild(card);
+            card.classList.toggle("is-fav", isFavorite(id));
+            var favButton = card.querySelector(".fav");
+            favButton.textContent = isFavorite(id) ? "★" : "☆";
+            favButton.setAttribute("aria-pressed", isFavorite(id) ? "true" : "false");
+            favButton.setAttribute(
+              "aria-label",
+              names[id] + (isFavorite(id) ? "をお気に入りから外す" : "をお気に入りにする")
+            );
+            card.querySelector(".up").disabled = index === 0;
+            card.querySelector(".down").disabled = index === ids.length - 1;
+          });
+        }
+
+        function render() {
+          var groups = visibleGroups();
+          var hasFav = groups.favs.length > 0;
+          var hasNormal = groups.normals.length > 0;
+
+          favSection.hidden = !hasFav;
+          normalHeading.hidden = !(hasFav && hasNormal);
+          grid.hidden = !hasNormal;
+          emptyMsg.hidden = hasFav || hasNormal;
+
+          renderGroup(groups.favs, favGrid);
+          renderGroup(groups.normals, grid);
+
+          /* 非表示カードはどちらの一覧にも入れない */
+          state.hidden.forEach(function (id) {
+            var card = cards[id];
+            if (card.parentNode) card.parentNode.removeChild(card);
+          });
+
+          /* 戻すボタン（非表示のものだけ、並び順どおり） */
+          restoreButtons.innerHTML = "";
+          var hiddenInOrder = state.order.filter(isHidden);
+          restoreArea.hidden = hiddenInOrder.length === 0;
+          hiddenInOrder.forEach(function (id) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "↩ " + names[id];
+            button.setAttribute("aria-label", names[id] + "を戻す");
+            button.setAttribute("data-restore-id", id);
+            button.addEventListener("click", function () {
+              restore(id);
+            });
+            restoreButtons.appendChild(button);
+          });
+        }
+
+        function move(id, delta) {
+          var groups = visibleGroups();
+          var group = isFavorite(id) ? groups.favs : groups.normals;
+          var index = group.indexOf(id);
+          var targetIndex = index + delta;
+          if (index < 0 || targetIndex < 0 || targetIndex >= group.length) return;
+          var otherId = group[targetIndex];
+          var a = state.order.indexOf(id);
+          var b = state.order.indexOf(otherId);
+          state.order[a] = otherId;
+          state.order[b] = id;
+          saveState();
+          render();
+          /* 押したボタンにフォーカスを戻す（端で無効になった場合は反対側へ） */
+          var card = cards[id];
+          var button = card.querySelector(delta < 0 ? ".up" : ".down");
+          if (button.disabled) {
+            button = card.querySelector(delta < 0 ? ".down" : ".up");
+          }
+          button.focus();
+        }
+
+        function toggleFavorite(id) {
+          var index = state.favorites.indexOf(id);
+          if (index === -1) {
+            state.favorites.push(id);
+          } else {
+            state.favorites.splice(index, 1);
+          }
+          saveState();
+          render();
+          cards[id].querySelector(".fav").focus();
+        }
+
+        function hide(id) {
+          if (!isHidden(id)) state.hidden.push(id);
+          saveState();
+          render();
+          /* 消えたカードの代わりに、そのツールの「戻す」ボタンへフォーカスを移す */
+          var button = restoreButtons.querySelector('[data-restore-id="' + id + '"]');
+          if (button) button.focus();
+        }
+
+        function restore(id) {
+          var index = state.hidden.indexOf(id);
+          if (index !== -1) state.hidden.splice(index, 1);
+          saveState();
+          render();
+          cards[id].querySelector(".fav").focus();
+        }
+
+        DEFAULT_ORDER.forEach(function (id) {
+          var card = cards[id];
+          card.querySelector(".fav").addEventListener("click", function () {
+            toggleFavorite(id);
+          });
+          card.querySelector(".hide").addEventListener("click", function () {
+            hide(id);
+          });
+          card.querySelector(".up").addEventListener("click", function () {
+            move(id, -1);
+          });
+          card.querySelector(".down").addEventListener("click", function () {
+            move(id, 1);
+          });
+        });
+
+        document.getElementById("reset-all").addEventListener("click", function () {
+          state = defaultState();
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+            window.localStorage.removeItem(OLD_ORDER_KEY);
+          } catch (e) {
+            /* 保存を消せない環境でも表示は初期の状態に戻す */
+          }
+          render();
+        });
+
+        render();
+      })();
+    </script>
   </body>
 </html>
