@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>郵便局ツール</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #1a1a1a;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 20px 32px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .mark {
+        width: 56px;
+        height: 4px;
+        margin: 0 auto 18px;
+        border-radius: 999px;
+        background: #d6000f;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 8vw, 3.4rem);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .subtitle {
+        margin: 12px 0 0;
+        font-size: 1.05rem;
+        color: #555;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 118px;
+        padding: 22px 20px;
+        background: #fff;
+        border: 2px solid #d9d9d9;
+        border-radius: 16px;
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: rgba(214, 0, 15, 0.08);
+        transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+      .card:hover {
+        border-color: #d6000f;
+        background: #fff7f7;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .card:focus-visible {
+        outline: 3px solid #d6000f;
+        outline-offset: 3px;
+      }
+      .card:active { background: #ffecec; }
+      .icon {
+        flex: 0 0 auto;
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        line-height: 1;
+        background: #f3f3f3;
+        border-radius: 14px;
+      }
+      .text { flex: 1 1 auto; min-width: 0; }
+      .name {
+        display: block;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+      .desc {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #555;
+      }
+      .arrow {
+        flex: 0 0 auto;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #d6000f;
+      }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: #777;
+      }
+      @media (max-width: 640px) {
+        main { padding: 28px 16px 24px; }
+        header { margin-bottom: 22px; }
+        .grid { grid-template-columns: 1fr; gap: 14px; }
+        .card { min-height: 104px; padding: 18px 16px; gap: 14px; }
+        .icon { width: 56px; height: 56px; font-size: 1.75rem; }
+        .name { font-size: 1.25rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true"></div>
+        <h1>郵便局ツール</h1>
+        <p class="subtitle">使うツールを選んでください</p>
+      </header>
+
+      <nav class="grid" aria-label="ツール一覧">
+        <a class="card" href="https://lightningnikasam-dev.github.io/menko/">
+          <span class="icon" aria-hidden="true">🏷️</span>
+          <span class="text">
+            <span class="name">メンコ</span>
+            <span class="desc">差立メンコ作成（優先／非優先・土浦）</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="card" href="https://lightningnikasam-dev.github.io/deirihyo/">
+          <span class="icon" aria-hidden="true">📮</span>
+          <span class="text">
+            <span class="name">書留郵便物出入票</span>
+            <span class="desc">入・出・残の記録と月報</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="card" href="https://lightningnikasam-dev.github.io/kaku2-atena/">
+          <span class="icon" aria-hidden="true">✉️</span>
+          <span class="text">
+            <span class="name">角2封筒 宛名印刷</span>
+            <span class="desc">通信事務郵便の封筒に縦書き宛名</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="card" href="./170cm-cho-tanzaku.pdf">
+          <span class="icon" aria-hidden="true">📏</span>
+          <span class="text">
+            <span class="name">170cm超 短冊</span>
+            <span class="desc">A4に12枚（2列×6段）、切って使うPDF</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </nav>
+
+      <footer>
+        出入票と宛名印刷の入力内容は、そのPCのブラウザの中だけに保存されます。
+      </footer>
+    </main>
+  </body>
+</html>
