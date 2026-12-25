@@ -349,6 +349,23 @@
               <button type="button" class="down" aria-label="170cm超 短冊を下へ">▼</button>
             </div>
           </div>
+
+          <div class="card" data-id="koga-tanzaku">
+            <a class="card-main" href="./koga-haitatsu-tanzaku.pdf">
+              <span class="icon" aria-hidden="true">🗂️</span>
+              <span class="text">
+                <span class="name">古河配達短冊</span>
+                <span class="desc">A4横3枚・1／2／3班、切って使うPDF（モノクロ）</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="古河配達短冊をお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="古河配達短冊を上へ">▲</button>
+              <button type="button" class="hide" aria-label="古河配達短冊を非表示にする">×</button>
+              <button type="button" class="down" aria-label="古河配達短冊を下へ">▼</button>
+            </div>
+          </div>
         </nav>
         <p class="empty-msg" id="empty-msg" hidden>
           表示中のツールがありません。<br />
@@ -373,7 +390,7 @@
       (function () {
         var STORAGE_KEY = "yubinkyoku-tools-state-v2";
         var OLD_ORDER_KEY = "yubinkyoku-tools-order-v1";
-        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku"];
+        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku", "koga-tanzaku"];
         var favSection = document.getElementById("fav-section");
         var favGrid = document.getElementById("fav-grid");
         var normalHeading = document.getElementById("normal-heading");
