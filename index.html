@@ -366,6 +366,22 @@
               <button type="button" class="down" aria-label="古河配達短冊を下へ">▼</button>
             </div>
           </div>
+          <div class="card" data-id="nisshi">
+            <a class="card-main" href="https://lightningnikasam-dev.github.io/nisshi/">
+              <span class="icon" aria-hidden="true">📓</span>
+              <span class="text">
+                <span class="name">郵便日誌</span>
+                <span class="desc">日付・天気自動、数字を入れてA4印刷・統計</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <div class="controls">
+              <button type="button" class="fav" aria-pressed="false" aria-label="郵便日誌をお気に入りにする">☆</button>
+              <button type="button" class="up" aria-label="郵便日誌を上へ">▲</button>
+              <button type="button" class="hide" aria-label="郵便日誌を非表示にする">×</button>
+              <button type="button" class="down" aria-label="郵便日誌を下へ">▼</button>
+            </div>
+          </div>
         </nav>
         <p class="empty-msg" id="empty-msg" hidden>
           表示中のツールがありません。<br />
@@ -390,7 +406,7 @@
       (function () {
         var STORAGE_KEY = "yubinkyoku-tools-state-v2";
         var OLD_ORDER_KEY = "yubinkyoku-tools-order-v1";
-        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku", "koga-tanzaku"];
+        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku", "koga-tanzaku", "nisshi"];
         var favSection = document.getElementById("fav-section");
         var favGrid = document.getElementById("fav-grid");
         var normalHeading = document.getElementById("normal-heading");
@@ -434,9 +450,11 @@
         function loadState() {
           try {
             var saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
-            if (saved && isValidOrder(saved.order)) {
+            if (saved && saved.order && saved.order.length) {
+              var ord = sanitizeIds(saved.order);
+              DEFAULT_ORDER.forEach(function (id) { if (ord.indexOf(id) === -1) ord.push(id); });
               return {
-                order: saved.order.slice(),
+                order: ord,
                 favorites: sanitizeIds(saved.favorites),
                 hidden: sanitizeIds(saved.hidden)
               };
