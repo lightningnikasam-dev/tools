@@ -382,6 +382,47 @@
               <button type="button" class="down" aria-label="郵便日誌を下へ">▼</button>
             </div>
           </div>
+         <div
+           class="card"
+           data-id="shift">
+           <a
+             class="card-main"
+             href="https://lightningnikasam-dev.github.io/shift/">
+             <span
+               class="icon"
+               aria-hidden="true">📅</span>
+             <span
+               class="text">
+               <span
+                 class="name">勤務シフト作成アプリ</span>
+               <span
+                 class="desc">28日分の勤務シフトを自動作成。名前は開いたブラウザだけに保存</span>
+             </span>
+             <span
+               class="arrow"
+               aria-hidden="true">›</span>
+           </a>
+           <div
+             class="controls">
+             <button
+               type="button"
+               class="fav"
+               aria-pressed="false"
+               aria-label="勤務シフト作成アプリをお気に入りにする">☆</button>
+             <button
+               type="button"
+               class="up"
+               aria-label="勤務シフト作成アプリを上へ">▲</button>
+             <button
+               type="button"
+               class="hide"
+               aria-label="勤務シフト作成アプリを非表示にする">×</button>
+             <button
+               type="button"
+               class="down"
+               aria-label="勤務シフト作成アプリを下へ">▼</button>
+           </div>
+         </div>
         </nav>
         <p class="empty-msg" id="empty-msg" hidden>
           表示中のツールがありません。<br />
@@ -406,7 +447,7 @@
       (function () {
         var STORAGE_KEY = "yubinkyoku-tools-state-v2";
         var OLD_ORDER_KEY = "yubinkyoku-tools-order-v1";
-        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku", "koga-tanzaku", "nisshi"];
+        var DEFAULT_ORDER = ["menko", "deirihyo", "kaku2-atena", "tanzaku", "koga-tanzaku", "nisshi","shift"];
         var favSection = document.getElementById("fav-section");
         var favGrid = document.getElementById("fav-grid");
         var normalHeading = document.getElementById("normal-heading");
